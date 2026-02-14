@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Base Styles */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-up {
+    animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+}
+
+.slide-down {
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Custom Utilities */
+.text-primary {
+    color: #5776E5;
+}
+
+.bg-primary {
+    background-color: #5776E5;
+}
+
+.text-justify {
+    text-align: justify;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel {
+    --gap: 0px;
+    --cpv: 1;
+}
+@media (min-width: 768px) {
+    .carousel { --cpv: 2; --gap: 20px; }
+}
+@media (min-width: 1024px) {
+    .carousel { --cpv: 3; --gap: 24px; }
+}
+.carousel-track {
+    display: flex;
+    gap: var(--gap);
+    scroll-behavior: smooth;
+    will-change: transform;
+}
+.carousel-card {
+    flex: 0 0 auto;
+    width: calc((100% - (var(--gap) * (var(--cpv) - 1))) / var(--cpv));
+}
+
+.glass-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.40), rgba(255,255,255,0.20));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.35);
+    box-shadow: none;
+}
+
+.card-surface {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: none;
+}
